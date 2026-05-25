@@ -236,6 +236,33 @@
 			line-height: 1.4;
 		}
 
+		.quick-facts {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 12px;
+			margin-top: 24px;
+		}
+
+		.quick-fact {
+			padding: 16px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: var(--surface);
+			box-shadow: 0 12px 26px rgba(23, 32, 51, 0.06);
+		}
+
+		.quick-fact strong {
+			display: block;
+			margin-bottom: 4px;
+			color: var(--primary-dark);
+			font-size: 15px;
+		}
+
+		.quick-fact span {
+			color: var(--muted);
+			font-size: 14px;
+		}
+
 		.profile-card {
 			position: relative;
 			overflow: hidden;
@@ -358,8 +385,15 @@
 			color: var(--muted);
 		}
 
+		.two-column {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 16px;
+		}
+
 		.skill-list,
-		.tool-list {
+		.tool-list,
+		.soft-skill-list {
 			display: flex;
 			flex-wrap: wrap;
 			gap: 8px;
@@ -369,7 +403,8 @@
 		}
 
 		.skill-list li,
-		.tool-list li {
+		.tool-list li,
+		.soft-skill-list li {
 			padding: 8px 10px;
 			border-radius: 6px;
 			background: var(--surface-soft);
@@ -381,6 +416,11 @@
 		.tool-list li {
 			background: var(--success-soft);
 			color: var(--primary-dark);
+		}
+
+		.soft-skill-list li {
+			background: #fff7ed;
+			color: #9a3412;
 		}
 
 		.card {
@@ -459,6 +499,32 @@
 			font-weight: 700;
 		}
 
+		.project-meta {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 10px;
+			margin: 14px 0;
+		}
+
+		.project-meta div {
+			padding: 10px;
+			border-radius: 6px;
+			background: #f8fafc;
+			border: 1px solid #e2e8f0;
+		}
+
+		.project-meta strong {
+			display: block;
+			color: var(--primary-dark);
+			font-size: 12px;
+			text-transform: uppercase;
+		}
+
+		.project-meta span {
+			color: var(--muted);
+			font-size: 13px;
+		}
+
 		.timeline {
 			display: grid;
 			gap: 12px;
@@ -504,6 +570,12 @@
 			}
 
 			.role-strip {
+				grid-template-columns: 1fr;
+			}
+
+			.quick-facts,
+			.two-column,
+			.project-meta {
 				grid-template-columns: 1fr;
 			}
 
@@ -615,6 +687,7 @@
 					<a href="#summary">Summary</a>
 					<a href="#experience">Experience</a>
 					<a href="#projects">Projects</a>
+					<a href="#strengths">Strengths</a>
 					<a href="#education">Education</a>
 				</div>
 			</nav>
@@ -629,12 +702,14 @@
 				<div class="contact-bar">
 					<a class="contact-item" href="mailto:ivansanjuan2018@gmail.com">Email: ivansanjuan2018@gmail.com</a>
 					<a class="contact-item" href="tel:+639454317251">Phone: 0945-431-7251</a>
+					<span class="contact-item">Location: Laguna, Philippines</span>
 					<a class="contact-item" href="https://www.linkedin.com/in/vanqwerty" target="_blank" rel="noreferrer">LinkedIn: @vanqwerty</a>
 					<a class="contact-item" href="https://github.com/vanxsz" target="_blank" rel="noreferrer">GitHub: @vanxsz</a>
 				</div>
 				<div class="hero-actions">
 					<a class="button primary" href="#projects">View Projects</a>
 					<a class="button secondary" href="mailto:ivansanjuan2018@gmail.com">Contact Me</a>
+					<a class="button secondary" href="mailto:ivansanjuan2018@gmail.com?subject=Resume%20Request">Request Resume</a>
 				</div>
 				<div class="role-strip" aria-label="Professional focus areas">
 					<div class="role-pill">
@@ -748,6 +823,20 @@
 						<p>I am an Information Technology student and IT support practitioner with hands-on experience in computer troubleshooting, device setup, software installation, basic networking, and user assistance. Through freelance PC and laptop support, academic training, and workplace exposure, I have developed a practical approach to identifying issues, explaining solutions clearly, and keeping systems reliable.</p>
 						<p>I am also building skills in web development using HTML, CSS, Python, Flask, Firebase, and Git. I am seeking an opportunity in the IT field where I can contribute to technical support, system administration, or junior web development while continuing to grow as a dependable technology professional.</p>
 					</div>
+					<div class="quick-facts" aria-label="Quick professional details">
+						<div class="quick-fact">
+							<strong>Target Roles</strong>
+							<span>IT Support, Helpdesk Support, System Administration Assistant, Junior Web Developer</span>
+						</div>
+						<div class="quick-fact">
+							<strong>Work Style</strong>
+							<span>Patient with users, careful with troubleshooting, and focused on documenting repeatable fixes</span>
+						</div>
+						<div class="quick-fact">
+							<strong>Career Goal</strong>
+							<span>Grow into a reliable IT professional who can support users, systems, and business tools</span>
+						</div>
+					</div>
 				</section>
 
 				<section class="section" id="experience">
@@ -756,7 +845,7 @@
 						<div class="card-header">
 							<div>
 								<h3>IT Support</h3>
-								<div class="role">National Irrigation Administration Region - 4A</div>
+								<div class="role">Internship - National Irrigation Administration Region - 4A</div>
 							</div>
 							<span class="date">Current Experience</span>
 						</div>
@@ -797,9 +886,24 @@
 							</div>
 							<span class="date">Portfolio Project</span>
 						</div>
+						<div class="project-meta">
+							<div>
+								<strong>Problem</strong>
+								<span>Support requests can be difficult to track without a clear ticket process.</span>
+							</div>
+							<div>
+								<strong>Role</strong>
+								<span>Designed the workflow, interface, and basic reporting structure.</span>
+							</div>
+							<div>
+								<strong>Outcome</strong>
+								<span>Created a clearer way to prioritize, monitor, and review IT concerns.</span>
+							</div>
+						</div>
 						<ul>
 							<li>Designed a system for recording support requests, assigning priorities, monitoring ticket status, and generating simple reports.</li>
 							<li>Helped organize common IT concerns so recurring issues could be identified and prioritized more easily.</li>
+							<li>Planned key fields such as requester details, issue category, priority level, status, assigned support person, and resolution notes.</li>
 						</ul>
 						<div class="project-tags">
 							<span>HTML</span>
@@ -817,15 +921,58 @@
 							</div>
 							<span class="date">Portfolio Project</span>
 						</div>
+						<div class="project-meta">
+							<div>
+								<strong>Problem</strong>
+								<span>Manual backup tasks are easy to forget and difficult to verify.</span>
+							</div>
+							<div>
+								<strong>Role</strong>
+								<span>Outlined the script logic, schedule, logs, and error checks.</span>
+							</div>
+							<div>
+								<strong>Outcome</strong>
+								<span>Improved consistency for routine maintenance and backup validation.</span>
+							</div>
+						</div>
 						<ul>
 							<li>Created a backup automation concept with logging, error checking, and scheduled execution.</li>
 							<li>Focused on reducing manual work and improving the consistency of basic maintenance tasks.</li>
+							<li>Included basic status tracking so successful and failed backup attempts can be reviewed later.</li>
 						</ul>
 						<div class="project-tags">
 							<span>PowerShell</span>
 							<span>Python</span>
 							<span>Windows Server</span>
 							<span>Automation</span>
+						</div>
+					</div>
+				</section>
+
+				<section class="section" id="strengths">
+					<h2>Professional Strengths</h2>
+					<div class="two-column">
+						<div class="card">
+							<h3>What I Can Contribute</h3>
+							<ul>
+								<li>Assist users with hardware, software, account, printer, and connectivity issues.</li>
+								<li>Perform basic workstation setup, application installation, system checks, and device configuration.</li>
+								<li>Document troubleshooting steps so common issues can be resolved faster in the future.</li>
+								<li>Support simple web-based tools and improve them through clean structure and practical features.</li>
+							</ul>
+						</div>
+						<div class="card">
+							<h3>Soft Skills</h3>
+							<ul class="soft-skill-list">
+								<li>Communication</li>
+								<li>Problem Solving</li>
+								<li>Customer Support</li>
+								<li>Documentation</li>
+								<li>Patience</li>
+								<li>Adaptability</li>
+								<li>Attention to Detail</li>
+								<li>Time Management</li>
+							</ul>
 						</div>
 					</div>
 				</section>
