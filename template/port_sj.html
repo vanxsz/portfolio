@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Portfolio | Arrence Ivan B. San Juan</title>
+	<style>
+		:root {
+			--bg: #f5f8fb;
+			--surface: #ffffff;
+			--surface-soft: #eef4fb;
+			--text: #172033;
+			--muted: #5d687b;
+			--line: #d9e2ef;
+			--primary: #0f766e;
+			--primary-dark: #115e59;
+			--accent: #2563eb;
+			--accent-soft: #dbeafe;
+			--success-soft: #dcfce7;
+			--shadow: 0 18px 45px rgba(23, 32, 51, 0.11);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+			background:
+				linear-gradient(180deg, #f8fbff 0%, var(--bg) 42%, #eef5f3 100%);
+			color: var(--text);
+			line-height: 1.6;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		.page {
+			width: min(1120px, calc(100% - 32px));
+			margin: 0 auto;
+		}
+
+		.hero {
+			padding: 22px 0 48px;
+			background:
+				linear-gradient(135deg, rgba(9, 77, 73, 0.96), rgba(18, 32, 58, 0.92)),
+				url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80") center/cover;
+			color: #ffffff;
+		}
+
+		.top-nav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 18px;
+			margin-bottom: 42px;
+			padding: 12px 0;
+		}
+
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-weight: 800;
+		}
+
+		.brand-mark {
+			display: inline-grid;
+			width: 38px;
+			height: 38px;
+			place-items: center;
+			border: 1px solid rgba(255, 255, 255, 0.28);
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.12);
+			font-size: 15px;
+			letter-spacing: 0;
+		}
+
+		.nav-links {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: 8px;
+		}
+
+		.nav-links a {
+			padding: 7px 10px;
+			border-radius: 6px;
+			color: #e9f7f5;
+			font-size: 14px;
+			font-weight: 700;
+			transition: background 0.2s ease;
+		}
+
+		.nav-links a:hover {
+			background: rgba(255, 255, 255, 0.12);
+		}
+
+		.hero-grid {
+			display: grid;
+			grid-template-columns: 1.3fr 0.7fr;
+			gap: 34px;
+			align-items: center;
+		}
+
+		.eyebrow {
+			margin: 0 0 10px;
+			font-size: 13px;
+			font-weight: 700;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			color: #b7f4ec;
+		}
+
+		h1,
+		h2,
+		h3,
+		p {
+			margin-top: 0;
+		}
+
+		h1 {
+			margin-bottom: 12px;
+			font-size: clamp(36px, 6vw, 68px);
+			line-height: 1;
+			letter-spacing: 0;
+			max-width: 800px;
+		}
+
+		.hero-title {
+			max-width: 760px;
+			margin-bottom: 18px;
+			font-size: 20px;
+			color: #e6f7f5;
+		}
+
+		.availability {
+			display: inline-flex;
+			align-items: center;
+			margin-bottom: 14px;
+			padding: 8px 11px;
+			border: 1px solid rgba(183, 244, 236, 0.45);
+			border-radius: 6px;
+			background: rgba(183, 244, 236, 0.12);
+			color: #d9fffa;
+			font-size: 14px;
+			font-weight: 700;
+		}
+
+		.contact-bar {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin: 24px 0;
+		}
+
+		.contact-item {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			min-height: 38px;
+			padding: 8px 13px;
+			border: 1px solid rgba(255, 255, 255, 0.28);
+			border-radius: 6px;
+			background: rgba(255, 255, 255, 0.1);
+			color: #ffffff;
+			font-size: 14px;
+			backdrop-filter: blur(8px);
+		}
+
+		.hero-actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+		}
+
+		.button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 44px;
+			padding: 10px 16px;
+			border-radius: 6px;
+			font-weight: 700;
+			transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+		}
+
+		.button.primary {
+			background: #ffffff;
+			color: var(--primary-dark);
+			box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+		}
+
+		.button.secondary {
+			border: 1px solid rgba(255, 255, 255, 0.42);
+			color: #ffffff;
+		}
+
+		.button:hover {
+			transform: translateY(-2px);
+		}
+
+		.role-strip {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 10px;
+			max-width: 760px;
+			margin-top: 22px;
+		}
+
+		.role-pill {
+			padding: 13px;
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.09);
+			backdrop-filter: blur(8px);
+		}
+
+		.role-pill strong {
+			display: block;
+			margin-bottom: 2px;
+			font-size: 14px;
+		}
+
+		.role-pill span {
+			display: block;
+			color: #dcefed;
+			font-size: 12px;
+			line-height: 1.4;
+		}
+
+		.profile-card {
+			position: relative;
+			overflow: hidden;
+			padding: 26px;
+			border: 1px solid rgba(255, 255, 255, 0.28);
+			border-radius: 8px;
+			background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.09));
+			box-shadow: var(--shadow);
+			backdrop-filter: blur(12px);
+		}
+
+		.profile-card::before {
+			content: "";
+			position: absolute;
+			inset: 0 0 auto;
+			height: 5px;
+			background: linear-gradient(90deg, #7dd3fc, #99f6e4, #bfdbfe);
+		}
+
+		.profile-photo {
+			display: block;
+			width: min(220px, 100%);
+			aspect-ratio: 1;
+			margin: 0 auto 18px;
+			border: 4px solid rgba(255, 255, 255, 0.82);
+			border-radius: 50%;
+			object-fit: cover;
+			object-position: center;
+			box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+		}
+
+		.profile-card h2 {
+			margin-bottom: 14px;
+			font-size: 22px;
+			color: #ffffff;
+			text-align: center;
+		}
+
+		.stats {
+			display: grid;
+			gap: 12px;
+		}
+
+		.stat {
+			padding: 15px;
+			border-radius: 6px;
+			background: rgba(255, 255, 255, 0.14);
+			border: 1px solid rgba(255, 255, 255, 0.12);
+		}
+
+		.stat strong {
+			display: block;
+			font-size: 24px;
+			line-height: 1;
+		}
+
+		.stat span {
+			color: #dcefed;
+			font-size: 13px;
+		}
+
+		main {
+			padding: 42px 0 64px;
+		}
+
+		.layout {
+			display: grid;
+			grid-template-columns: 310px 1fr;
+			gap: 24px;
+			align-items: start;
+		}
+
+		.sidebar {
+			position: sticky;
+			top: 20px;
+			display: grid;
+			gap: 18px;
+		}
+
+		.panel,
+		.card {
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: var(--surface);
+			box-shadow: 0 14px 34px rgba(23, 32, 51, 0.07);
+		}
+
+		.panel {
+			padding: 22px;
+		}
+
+		.panel h2,
+		.section h2 {
+			position: relative;
+			margin-bottom: 16px;
+			padding-bottom: 10px;
+			font-size: 22px;
+			line-height: 1.2;
+		}
+
+		.panel h2::after,
+		.section h2::after {
+			content: "";
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			width: 52px;
+			height: 3px;
+			border-radius: 999px;
+			background: linear-gradient(90deg, var(--primary), var(--accent));
+		}
+
+		.section {
+			margin-bottom: 24px;
+		}
+
+		.section-intro {
+			max-width: 780px;
+			margin-bottom: 16px;
+			color: var(--muted);
+		}
+
+		.skill-list,
+		.tool-list {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.skill-list li,
+		.tool-list li {
+			padding: 8px 10px;
+			border-radius: 6px;
+			background: var(--surface-soft);
+			color: #21324d;
+			font-size: 13px;
+			font-weight: 700;
+		}
+
+		.tool-list li {
+			background: var(--success-soft);
+			color: var(--primary-dark);
+		}
+
+		.card {
+			position: relative;
+			overflow: hidden;
+			padding: 24px;
+			margin-bottom: 18px;
+			transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+		}
+
+		.card::before {
+			content: "";
+			position: absolute;
+			inset: 0 auto 0 0;
+			width: 4px;
+			background: linear-gradient(180deg, var(--primary), var(--accent));
+			opacity: 0.82;
+		}
+
+		.card:hover {
+			transform: translateY(-3px);
+			border-color: #bfd3ea;
+			box-shadow: 0 20px 44px rgba(23, 32, 51, 0.1);
+		}
+
+		.card-header {
+			display: flex;
+			justify-content: space-between;
+			gap: 14px;
+			margin-bottom: 10px;
+		}
+
+		.card h3 {
+			margin-bottom: 4px;
+			font-size: 19px;
+		}
+
+		.role {
+			color: var(--accent);
+			font-weight: 700;
+		}
+
+		.date {
+			flex: 0 0 auto;
+			padding: 6px 9px;
+			border-radius: 6px;
+			background: var(--accent-soft);
+			color: #1d4ed8;
+			font-size: 14px;
+			font-weight: 700;
+			align-self: flex-start;
+		}
+
+		ul {
+			margin: 10px 0 0 20px;
+			padding: 0;
+		}
+
+		li {
+			margin-bottom: 7px;
+		}
+
+		.project-tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-top: 14px;
+		}
+
+		.project-tags span {
+			padding: 6px 9px;
+			border-radius: 6px;
+			background: #f1f5f9;
+			color: #334155;
+			font-size: 12px;
+			font-weight: 700;
+		}
+
+		.timeline {
+			display: grid;
+			gap: 12px;
+		}
+
+		.timeline-item {
+			padding: 0 0 2px 14px;
+			border-left: 3px solid var(--primary);
+		}
+
+		.timeline-item strong {
+			display: block;
+		}
+
+		.timeline-item span,
+		.small-note {
+			color: var(--muted);
+			font-size: 14px;
+		}
+
+		footer {
+			padding: 24px 0;
+			border-top: 1px solid var(--line);
+			color: var(--muted);
+			text-align: center;
+			font-size: 14px;
+		}
+
+		@media (max-width: 860px) {
+			.top-nav {
+				align-items: flex-start;
+				flex-direction: column;
+				margin-bottom: 28px;
+			}
+
+			.nav-links {
+				justify-content: flex-start;
+			}
+
+			.hero-grid,
+			.layout {
+				grid-template-columns: 1fr;
+			}
+
+			.role-strip {
+				grid-template-columns: 1fr;
+			}
+
+			.sidebar {
+				position: static;
+			}
+
+			.profile-card {
+				max-width: 520px;
+			}
+		}
+
+		@media (max-width: 560px) {
+			.page {
+				width: min(100% - 22px, 1120px);
+			}
+
+			.hero {
+				padding-top: 32px;
+			}
+
+			.top-nav {
+				margin-bottom: 22px;
+			}
+
+			.nav-links a {
+				padding: 6px 8px;
+				font-size: 13px;
+			}
+
+			.hero-title {
+				font-size: 17px;
+			}
+
+			.contact-item,
+			.button {
+				width: 100%;
+			}
+
+			.card-header {
+				display: block;
+			}
+
+			.date {
+				display: block;
+				margin-top: 4px;
+			}
+
+			.card,
+			.panel,
+			.profile-card {
+				padding: 18px;
+			}
+		}
+
+		@media print {
+			body {
+				background: #ffffff;
+			}
+
+			.hero {
+				padding: 24px 0;
+				background: #ffffff;
+				color: #111827;
+			}
+
+			.hero-title,
+			.eyebrow,
+			.profile-card h2,
+			.contact-item,
+			.button.secondary {
+				color: #111827;
+			}
+
+			.profile-card,
+			.contact-item,
+			.card,
+			.panel {
+				box-shadow: none;
+				background: #ffffff;
+				border-color: #d1d5db;
+			}
+
+			.top-nav,
+			.hero-actions,
+			footer {
+				display: none;
+			}
+
+			.layout {
+				grid-template-columns: 1fr;
+			}
+
+			.sidebar {
+				position: static;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header class="hero">
+		<div class="page">
+			<nav class="top-nav" aria-label="Portfolio navigation">
+				<a class="brand" href="#">
+					<span class="brand-mark">AS</span>
+					<span>Arrence San Juan</span>
+				</a>
+				<div class="nav-links">
+					<a href="#summary">Summary</a>
+					<a href="#experience">Experience</a>
+					<a href="#projects">Projects</a>
+					<a href="#education">Education</a>
+				</div>
+			</nav>
+		</div>
+
+		<div class="page hero-grid">
+			<div class="hero-copy">
+				<p class="eyebrow">Portfolio</p>
+				<h1>Arrence Ivan B. San Juan</h1>
+				<p class="availability">Open to IT Support, System Administration, and Junior Web Developer Roles</p>
+				<p class="hero-title">IT support and junior web development professional with hands-on experience in troubleshooting, device configuration, system maintenance, and practical web solutions.</p>
+				<div class="contact-bar">
+					<a class="contact-item" href="mailto:ivansanjuan2018@gmail.com">Email: ivansanjuan2018@gmail.com</a>
+					<a class="contact-item" href="tel:+639454317251">Phone: 0945-431-7251</a>
+					<a class="contact-item" href="https://www.linkedin.com/in/vanqwerty" target="_blank" rel="noreferrer">LinkedIn: @vanqwerty</a>
+					<a class="contact-item" href="https://github.com/vanxsz" target="_blank" rel="noreferrer">GitHub: @vanxsz</a>
+				</div>
+				<div class="hero-actions">
+					<a class="button primary" href="#projects">View Projects</a>
+					<a class="button secondary" href="mailto:ivansanjuan2018@gmail.com">Contact Me</a>
+				</div>
+				<div class="role-strip" aria-label="Professional focus areas">
+					<div class="role-pill">
+						<strong>Technical Support</strong>
+						<span>Hardware, software, users, and daily IT operations</span>
+					</div>
+					<div class="role-pill">
+						<strong>Systems</strong>
+						<span>Windows, Linux, device setup, and maintenance</span>
+					</div>
+					<div class="role-pill">
+						<strong>Web Development</strong>
+						<span>HTML, CSS, Python, Flask, Firebase, and Git</span>
+					</div>
+				</div>
+			</div>
+
+			<aside class="profile-card" aria-label="Career highlights">
+				<img class="profile-photo" src="../static/picture/profile.jfif" alt="Portrait of Arrence Ivan B. San Juan">
+				<h2>Career Highlights</h2>
+				<div class="stats">
+					<div class="stat">
+						<strong>5+</strong>
+						<span>Years of freelance IT support, PC building, and laptop troubleshooting experience</span>
+					</div>
+					<div class="stat">
+						<strong>100+</strong>
+						<span>Clients and users assisted with hardware, software, and basic network concerns</span>
+					</div>
+					<div class="stat">
+						<strong>IT</strong>
+						<span>Certified in Linux essentials, operating system basics, and device configuration</span>
+					</div>
+				</div>
+			</aside>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="layout">
+			<aside class="sidebar">
+				<section class="panel">
+					<h2>Core Skills</h2>
+					<ul class="skill-list">
+						<li>Windows Operating System</li>
+						<li>Linux Operating System</li>
+						<li>Technical Support</li>
+						<li>Basic Networking</li>
+						<li>Basic PC / Laptop Troubleshooting</li>
+						<li>System Integrity</li>
+						<li>Web Development</li>
+						<li>Cloud Services</li>
+						<li>Command Language</li>
+						<li>Data Management</li>
+						<li>Microsoft Windows</li>
+						<li>Security Devices</li>
+						<li>Mobile Operating Systems and Security</li>
+						<li>Mobile Device Management</li>
+					</ul>
+				</section>
+
+				<section class="panel">
+					<h2>Tools</h2>
+					<ul class="tool-list">
+						<li>Flask</li>
+						<li>Python</li>
+						<li>Firebase</li>
+						<li>CSS</li>
+						<li>HTML</li>
+						<li>PowerShell</li>
+						<li>GitHub Actions</li>
+						<li>Git</li>
+					</ul>
+				</section>
+
+				<section class="panel">
+					<h2>Certifications</h2>
+					<div class="timeline">
+						<div class="timeline-item">
+							<strong>Linux Essentials</strong>
+							<span>Cisco, December 11, 2025</span>
+						</div>
+						<div class="timeline-item">
+							<strong>Operating System Basics</strong>
+							<span>Cisco, December 7, 2025</span>
+						</div>
+						<div class="timeline-item">
+							<strong>IT Specialist - Device Configuration and Management</strong>
+							<span>Certiport, a Pearson VUE Business, April 30, 2026</span>
+						</div>
+						<div class="timeline-item">
+							<strong>Managing Social Media With Security in Mind</strong>
+							<span>DICT, December 16, 2025</span>
+						</div>
+						<div class="timeline-item">
+							<strong>Misinformation and Disinformation in Cybersecurity</strong>
+							<span>DICT, December 16, 2025</span>
+						</div>
+						<div class="timeline-item">
+							<strong>Social Engineering of Phishing and Avoiding Scams</strong>
+							<span>DICT, December 16, 2025</span>
+						</div>
+					</div>
+				</section>
+			</aside>
+
+			<div>
+				<section class="section" id="summary">
+					<h2>Professional Summary</h2>
+					<div class="card">
+						<p>I am an Information Technology student and IT support practitioner with hands-on experience in computer troubleshooting, device setup, software installation, basic networking, and user assistance. Through freelance PC and laptop support, academic training, and workplace exposure, I have developed a practical approach to identifying issues, explaining solutions clearly, and keeping systems reliable.</p>
+						<p>I am also building skills in web development using HTML, CSS, Python, Flask, Firebase, and Git. I am seeking an opportunity in the IT field where I can contribute to technical support, system administration, or junior web development while continuing to grow as a dependable technology professional.</p>
+					</div>
+				</section>
+
+				<section class="section" id="experience">
+					<h2>Experience</h2>
+					<div class="card">
+						<div class="card-header">
+							<div>
+								<h3>IT Support</h3>
+								<div class="role">National Irrigation Administration Region - 4A</div>
+							</div>
+							<span class="date">Current Experience</span>
+						</div>
+						<ul>
+							<li>Provided technical assistance for computer hardware, software, printer, connectivity, and user account concerns.</li>
+							<li>Supported daily IT operations by helping maintain workstations, install applications, and troubleshoot system issues.</li>
+							<li>Assisted users by explaining technical concerns in a clear and professional manner.</li>
+							<li>Helped document recurring issues and support steps to improve consistency in troubleshooting.</li>
+						</ul>
+					</div>
+
+					<div class="card">
+						<div class="card-header">
+							<div>
+								<h3>Freelance IT Support</h3>
+								<div class="role">PC and Laptop Repair, Upgrade, and Buy-and-Sell Services</div>
+							</div>
+							<span class="date">5+ Years</span>
+						</div>
+						<ul>
+							<li>Diagnosed and resolved common PC and laptop issues, including slow performance, operating system problems, driver errors, and hardware faults.</li>
+							<li>Performed hardware upgrades, software installation, system formatting, and basic data backup for clients.</li>
+							<li>Recommended suitable computer parts and units based on client needs, budget, and intended use.</li>
+							<li>Built customer trust by communicating repair options, expected costs, and technical limitations honestly.</li>
+						</ul>
+					</div>
+				</section>
+
+				<section class="section" id="projects">
+					<h2>Selected Projects</h2>
+					<p class="section-intro">These projects highlight my ability to build practical systems, organize support workflows, and apply IT concepts to real-world problems.</p>
+
+					<div class="card">
+						<div class="card-header">
+							<div>
+								<h3>Helpdesk Ticket Tracking System</h3>
+								<div class="role">Support workflow and reporting project</div>
+							</div>
+							<span class="date">Portfolio Project</span>
+						</div>
+						<ul>
+							<li>Designed a system for recording support requests, assigning priorities, monitoring ticket status, and generating simple reports.</li>
+							<li>Helped organize common IT concerns so recurring issues could be identified and prioritized more easily.</li>
+						</ul>
+						<div class="project-tags">
+							<span>HTML</span>
+							<span>CSS</span>
+							<span>JavaScript</span>
+							<span>Support Process</span>
+						</div>
+					</div>
+
+					<div class="card">
+						<div class="card-header">
+							<div>
+								<h3>Server Backup Automation</h3>
+								<div class="role">Scripting and maintenance project</div>
+							</div>
+							<span class="date">Portfolio Project</span>
+						</div>
+						<ul>
+							<li>Created a backup automation concept with logging, error checking, and scheduled execution.</li>
+							<li>Focused on reducing manual work and improving the consistency of basic maintenance tasks.</li>
+						</ul>
+						<div class="project-tags">
+							<span>PowerShell</span>
+							<span>Python</span>
+							<span>Windows Server</span>
+							<span>Automation</span>
+						</div>
+					</div>
+				</section>
+
+				<section class="section" id="education">
+					<h2>Education</h2>
+					<div class="card">
+						<div class="timeline">
+							<div class="timeline-item">
+								<strong>Bachelor of Science in Information Technology</strong>
+								<span>Laguna State Polytechnic University, 2021 - 2026</span>
+							</div>
+							<div class="timeline-item">
+								<strong>Relevant Training</strong>
+								<span>Linux Essentials, Operating System Basics, and IT Specialist - Device Configuration and Management</span>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		<div class="page">Arrence Ivan B. San Juan | IT Portfolio | Available for IT Support, System Administration, and Junior Web Developer Roles</div>
+	</footer>
+</body>
+</html>
